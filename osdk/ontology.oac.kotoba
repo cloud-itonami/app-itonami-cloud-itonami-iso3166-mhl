@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mhl
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mhlmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mhl")
+  (:iri-base "https://itonami.cloud/ns/mhl-market-entry-compliance#")
+
+  (class :mhl-market-entry-compliance/RegistrationTrack
+    (:extends [:kotoba/Resource])
+    (:implements [:mhl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mhl-market-entry-compliance/entityId)
+    (:required [:mhl-market-entry-compliance/entityId :mhl-market-entry-compliance/trackCode :mhl-market-entry-compliance/administeringAuthority :mhl-market-entry-compliance/statutoryBasis :mhl-market-entry-compliance/isDualTrackEligible :mhl-market-entry-compliance/processingDaysEstimate])
+    (:invariant "An entity must never be assigned to both offshore and domestic tracks without an explicit dual-track eligibility check; conflating the two t")
+    (:meaning "governor"))
+
+  (class :mhl-market-entry-compliance/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:mhl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mhl-market-entry-compliance/entityId)
+    (:required [:mhl-market-entry-compliance/entityId :mhl-market-entry-compliance/legalName :mhl-market-entry-compliance/jurisdictionOfOrigin :mhl-market-entry-compliance/entityType :mhl-market-entry-compliance/registrationStatus :mhl-market-entry-compliance/lastUpdated :mhl-market-entry-compliance/phaseId :mhl-market-entry-compliance/recordId])
+    (:invariant "Only procurement legal bases with isCurrent=true may be referenced in active compliance determinations; repealed instruments must be exclude")
+    (:meaning "invariant"))
+
+  (class :mhl-market-entry-compliance/ProcurementLegalBasis
+    (:extends [:kotoba/Resource])
+    (:implements [:mhl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mhl-market-entry-compliance/basisId)
+    (:required [:mhl-market-entry-compliance/basisId :mhl-market-entry-compliance/instrumentName :mhl-market-entry-compliance/isCurrent :mhl-market-entry-compliance/cofaEligibility :mhl-market-entry-compliance/effectiveDate :mhl-market-entry-compliance/scopeDescription :mhl-market-entry-compliance/entityId :mhl-market-entry-compliance/factId])
+    (:invariant "Any compliance phase with requiresApproval=true must block automatic advancement until an explicit approval action is recorded.")
+    (:meaning "workflow"))
+
+  (class :mhl-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:mhl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mhl-market-entry-compliance/phaseId)
+    (:required [:mhl-market-entry-compliance/phaseId :mhl-market-entry-compliance/phaseName :mhl-market-entry-compliance/sequenceOrder :mhl-market-entry-compliance/requiresApproval :mhl-market-entry-compliance/estimatedDurationHours :mhl-market-entry-compliance/isActive])
+    (:invariant "Every statutory fact used in a compliance determination must have isVerified=true and a verificationDate within the current review cycle.")
+    (:meaning "audit"))
+
+  (class :mhl-market-entry-compliance/StatutoryFact
+    (:extends [:kotoba/Resource])
+    (:implements [:mhl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mhl-market-entry-compliance/factId)
+    (:required [:mhl-market-entry-compliance/factId :mhl-market-entry-compliance/factText :mhl-market-entry-compliance/sourceCitation :mhl-market-entry-compliance/isVerified :mhl-market-entry-compliance/verificationDate :mhl-market-entry-compliance/repealStatus])
+    (:invariant "Market-entry interactions must be enriched with relevant culture records for the entity's jurisdiction of origin to ensure protocol-appropri")
+    (:meaning "enrichment"))
+
+  (class :mhl-market-entry-compliance/CultureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mhl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mhl-market-entry-compliance/recordId)
+    (:required [:mhl-market-entry-compliance/recordId :mhl-market-entry-compliance/culturalTerm :mhl-market-entry-compliance/englishGloss :mhl-market-entry-compliance/contextCategory :mhl-market-entry-compliance/usageFrequency :mhl-market-entry-compliance/lastReviewed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A cultural or contextual record from the culture-tx.edn data set, providing localized context for market-entry interactions in the Marshall Islands."))
+
+  (relation :mhl-market-entry-compliance/entityRegistrationTrack
+    (:from :mhl-market-entry-compliance/MarketEntryEntity)
+    (:to :mhl-market-entry-compliance/RegistrationTrack)
+    (:foreign-key :mhl-market-entry-compliance/entityId))
+
+  (relation :mhl-market-entry-compliance/trackProcurementBasis
+    (:from :mhl-market-entry-compliance/RegistrationTrack)
+    (:to :mhl-market-entry-compliance/ProcurementLegalBasis)
+    (:foreign-key :mhl-market-entry-compliance/entityId))
+
+  (relation :mhl-market-entry-compliance/phaseComplianceEntity
+    (:from :mhl-market-entry-compliance/CompliancePhase)
+    (:to :mhl-market-entry-compliance/MarketEntryEntity)
+    (:foreign-key :mhl-market-entry-compliance/phaseId))
+
+  (relation :mhl-market-entry-compliance/statutoryFactBasis
+    (:from :mhl-market-entry-compliance/StatutoryFact)
+    (:to :mhl-market-entry-compliance/ProcurementLegalBasis)
+    (:foreign-key :mhl-market-entry-compliance/factId))
+
+  (relation :mhl-market-entry-compliance/cultureRecordEntity
+    (:from :mhl-market-entry-compliance/CultureRecord)
+    (:to :mhl-market-entry-compliance/MarketEntryEntity)
+    (:foreign-key :mhl-market-entry-compliance/recordId))
+
+  (action :mhl-market-entry-compliance/register-market-entry-entity
+    (:target :mhl-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry entity record and initiates the dual-track registration assessment, determining whether offshore, domestic, or both tracks apply."))
+
+  (action :mhl-market-entry-compliance/verify-statutory-fact
+    (:target :mhl-market-entry-compliance/StatutoryFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a statutory fact as verified against the official MHL source, updating the verification timestamp and confirming repeal status."))
+
+  (action :mhl-market-entry-compliance/advance-compliance-phase
+    (:target :mhl-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an entity's compliance workflow to the next phase, enforcing the interrupt-before-approval gate when the target phase requires approval."))
+
+  (action :mhl-market-entry-compliance/deactivate-procurement-basis
+    (:target :mhl-market-entry-compliance/ProcurementLegalBasis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a procurement legal basis as repealed or superseded, preventing its use in active compliance determinations."))
+
+  (action :mhl-market-entry-compliance/review-culture-record
+    (:target :mhl-market-entry-compliance/CultureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the last-reviewed timestamp and usage frequency for a cultural record after a periodic review cycle."))
+
+)
