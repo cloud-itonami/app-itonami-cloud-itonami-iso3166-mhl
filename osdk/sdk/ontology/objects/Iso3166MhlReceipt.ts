@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryEntity } from './MarketEntryEntity.js';
-import type { ProcurementLegalBasis } from './ProcurementLegalBasis.js';
+import type { Iso3166MhlSchemeEntry } from './Iso3166MhlSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistrationTrack {
+export namespace Iso3166MhlReceipt {
   export type PropertyKeys =
-    | 'administeringAuthority'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDualTrackEligible'
-    | 'processingDaysEstimate'
-    | 'statutoryBasis'
-    | 'trackCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableBases: ProcurementLegalBasis.ObjectSet;
-    readonly registeredEntities: $SingleLinkAccessor<MarketEntryEntity>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166MhlSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdministeringAuthority'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly administeringAuthority: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace RegistrationTrack {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace RegistrationTrack {
     /**
      *   property status: active
      *
-     *   display name: 'IsDualTrackEligible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDualTrackEligible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingDaysEstimate'
+     *   display name: 'ReceiptId'
      */
-    readonly processingDaysEstimate: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryBasis'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly statutoryBasis: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackCode'
+     *   display name: 'RootCid'
      */
-    readonly trackCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace RegistrationTrack {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistrationTrack, RegistrationTrack.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MhlReceipt, Iso3166MhlReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrationTrack.Props = keyof RegistrationTrack.Props,
-  > = $Osdk.Instance<RegistrationTrack, OPTIONS, K>;
+    K extends keyof Iso3166MhlReceipt.Props = keyof Iso3166MhlReceipt.Props,
+  > = $Osdk.Instance<Iso3166MhlReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistrationTrack.Props = keyof RegistrationTrack.Props,
+    K extends keyof Iso3166MhlReceipt.Props = keyof Iso3166MhlReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistrationTrack extends $ObjectTypeDefinition {
+export interface Iso3166MhlReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistrationTrack';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166MhlReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistrationTrack.ObjectSet;
-    props: RegistrationTrack.Props;
-    linksType: RegistrationTrack.Links;
-    strictProps: RegistrationTrack.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegistrationTrack';
-    description: 'Represents one of the two independent registration tracks in the Marshall Islands: offshore (IRI-administered RMI Corporate/Ships Registries) or domestic (Ministry of Finance busin';
-    displayName: 'Registration Track';
+    objectSet: Iso3166MhlReceipt.ObjectSet;
+    props: Iso3166MhlReceipt.Props;
+    linksType: Iso3166MhlReceipt.Links;
+    strictProps: Iso3166MhlReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166MhlReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-MHL.';
+    displayName: 'ISO3166-MHL Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface RegistrationTrack extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableBases: $ObjectMetadata.Link<ProcurementLegalBasis, true>;
-      registeredEntities: $ObjectMetadata.Link<MarketEntryEntity, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166MhlSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdministeringAuthority'
+       *   display name: 'CanonicalTargetId'
        */
-      administeringAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface RegistrationTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface RegistrationTrack extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDualTrackEligible'
+       *   display name: 'OntologyVerificationState'
        */
-      isDualTrackEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingDaysEstimate'
+       *   display name: 'ReceiptId'
        */
-      processingDaysEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryBasis'
+       *   display name: 'RepositoryAnchorId'
        */
-      statutoryBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackCode'
+       *   display name: 'RootCid'
        */
-      trackCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface RegistrationTrack extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistrationTrack';
+    rid: 'ri.Iso3166MhlReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistrationTrack = {
+export const Iso3166MhlReceipt = {
   type: 'object',
-  apiName: 'RegistrationTrack',
+  apiName: 'Iso3166MhlReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistrationTrack',
+    rid: 'ri.Iso3166MhlReceipt',
   },
-} satisfies RegistrationTrack & { internalDoNotUseMetadata: { rid: string } } as RegistrationTrack;
+} satisfies Iso3166MhlReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166MhlReceipt;
