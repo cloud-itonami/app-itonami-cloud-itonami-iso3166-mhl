@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace reviewCultureRecord {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contextCategory: {
-      displayName: 'ContextCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,8 +29,8 @@ export namespace reviewCultureRecord {
       nullable: false;
       type: 'timestamp';
     };
-    culturalTerm: {
-      displayName: 'CulturalTerm';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,12 +40,6 @@ export namespace reviewCultureRecord {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    englishGloss: {
-      displayName: 'EnglishGloss';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,14 +53,32 @@ export namespace reviewCultureRecord {
       nullable: false;
       type: 'string';
     };
-    lastReviewed: {
-      displayName: 'LastReviewed';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    recordId: {
-      displayName: 'RecordId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,12 +89,6 @@ export namespace reviewCultureRecord {
       nullable: true;
       type: 'timestamp';
     };
-    usageFrequency: {
-      displayName: 'UsageFrequency';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -86,30 +98,34 @@ export namespace reviewCultureRecord {
   };
 
   /**
-   * Updates the last-reviewed timestamp and usage frequency for a cultural record after a periodic review cycle.
+   * Record a verified crosswalk edge from ISO3166-MHL.
    */
   export interface Params {
-    readonly contextCategory: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly culturalTerm: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly englishGloss: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewed?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly usageFrequency?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,68 +133,70 @@ export namespace reviewCultureRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the last-reviewed timestamp and usage frequency for a cultural record after a periodic review cycle.
+     * Record a verified crosswalk edge from ISO3166-MHL.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: reviewCultureRecord.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<reviewCultureRecord.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates the last-reviewed timestamp and usage frequency for a cultural record after a periodic review cycle.
+ * Record a verified crosswalk edge from ISO3166-MHL.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contextCategory
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} culturalTerm
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} englishGloss
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewed]
- * @param {ActionParam.PrimitiveType<"string">} recordId
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [usageFrequency]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface reviewCultureRecord extends ActionDefinition<reviewCultureRecord.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'reviewCultureRecord';
-    description: 'Updates the last-reviewed timestamp and usage frequency for a cultural record after a periodic review cycle.';
-    displayName: 'Review Culture Record';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-MHL.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      CultureRecord: {
+      Iso3166MhlCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: reviewCultureRecord.ParamsDefinition;
-    rid: 'ri.action.review-culture-record';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'review-culture-record';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: reviewCultureRecord.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'reviewCultureRecord';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'review-culture-record';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const reviewCultureRecord: reviewCultureRecord = {
-  apiName: 'reviewCultureRecord',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'review-culture-record',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

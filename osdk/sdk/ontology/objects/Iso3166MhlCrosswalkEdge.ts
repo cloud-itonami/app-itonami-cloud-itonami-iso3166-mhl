@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegistrationTrack } from './RegistrationTrack.js';
-import type { StatutoryFact } from './StatutoryFact.js';
+import type { Iso3166MhlConceptNode } from './Iso3166MhlConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementLegalBasis {
+export namespace Iso3166MhlCrosswalkEdge {
   export type PropertyKeys =
-    | 'basisId'
-    | 'cofaEligibility'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'factId'
     | 'governanceStatus'
-    | 'instrumentName'
-    | 'isCurrent'
-    | 'scopeDescription'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingTrack: $SingleLinkAccessor<RegistrationTrack>;
-    readonly referencedBy: $SingleLinkAccessor<StatutoryFact>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MhlConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BasisId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly basisId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CofaEligibility'
+     *   display name: 'ConceptNodeId'
      */
-    readonly cofaEligibility: $PropType['boolean'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +58,9 @@ export namespace ProcurementLegalBasis {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -72,21 +70,9 @@ export namespace ProcurementLegalBasis {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,21 +82,33 @@ export namespace ProcurementLegalBasis {
     /**
      *   property status: active
      *
-     *   display name: 'InstrumentName'
+     *   display name: 'MappingRelation'
      */
-    readonly instrumentName: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCurrent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace ProcurementLegalBasis {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementLegalBasis, ProcurementLegalBasis.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MhlCrosswalkEdge, Iso3166MhlCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementLegalBasis.Props = keyof ProcurementLegalBasis.Props,
-  > = $Osdk.Instance<ProcurementLegalBasis, OPTIONS, K>;
+    K extends keyof Iso3166MhlCrosswalkEdge.Props = keyof Iso3166MhlCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MhlCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementLegalBasis.Props = keyof ProcurementLegalBasis.Props,
+    K extends keyof Iso3166MhlCrosswalkEdge.Props = keyof Iso3166MhlCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementLegalBasis extends $ObjectTypeDefinition {
+export interface Iso3166MhlCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementLegalBasis';
-  primaryKeyApiName: 'basisId';
+  apiName: 'Iso3166MhlCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementLegalBasis.ObjectSet;
-    props: ProcurementLegalBasis.Props;
-    linksType: ProcurementLegalBasis.Links;
-    strictProps: ProcurementLegalBasis.StrictProps;
-    requiredProps: 'basisId';
-    apiName: 'ProcurementLegalBasis';
-    description: 'A legal instrument (statute, regulation, or COFA treaty provision) that governs public procurement eligibility and bidding rights in the Marshall Islands.';
-    displayName: 'Procurement Legal Basis';
+    objectSet: Iso3166MhlCrosswalkEdge.ObjectSet;
+    props: Iso3166MhlCrosswalkEdge.Props;
+    linksType: Iso3166MhlCrosswalkEdge.Links;
+    strictProps: Iso3166MhlCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MhlCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MHL concepts to external registries.';
+    displayName: 'ISO3166-MHL Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +160,30 @@ export interface ProcurementLegalBasis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingTrack: $ObjectMetadata.Link<RegistrationTrack, false>;
-      referencedBy: $ObjectMetadata.Link<StatutoryFact, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MhlConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'basisId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BasisId'
+       *   display name: 'CanonicalTargetId'
        */
-      basisId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CofaEligibility'
+       *   display name: 'ConceptNodeId'
        */
-      cofaEligibility: $PropertyDef<'boolean', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +193,9 @@ export interface ProcurementLegalBasis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,21 +205,9 @@ export interface ProcurementLegalBasis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,21 +217,33 @@ export interface ProcurementLegalBasis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstrumentName'
+       *   display name: 'MappingRelation'
        */
-      instrumentName: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrent'
+       *   display name: 'OntologyVerificationState'
        */
-      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface ProcurementLegalBasis extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementLegalBasis';
+    rid: 'ri.Iso3166MhlCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'basisId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementLegalBasis = {
+export const Iso3166MhlCrosswalkEdge = {
   type: 'object',
-  apiName: 'ProcurementLegalBasis',
+  apiName: 'Iso3166MhlCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'basisId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementLegalBasis',
+    rid: 'ri.Iso3166MhlCrosswalkEdge',
   },
-} satisfies ProcurementLegalBasis & { internalDoNotUseMetadata: { rid: string } } as ProcurementLegalBasis;
+} satisfies Iso3166MhlCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MhlCrosswalkEdge;
